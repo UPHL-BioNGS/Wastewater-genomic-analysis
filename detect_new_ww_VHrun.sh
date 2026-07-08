@@ -101,7 +101,11 @@ if [ ! -d "/Volumes/NGS_2/wastewater_sequencing/$run_name" ] && [ -n "$wastewate
     echo "$(date) : Fastq files copied successfully to $ww_fastq"
 
     echo "$(date) : Creating sub directories for downstream analysis"
-    mkdir -p ${analysis_dir}/{ncbi_submission,analysis,failed_samples,results,logs}
+    mkdir -p ${analysis_dir}/ncbi_submission
+    mkdir -p ${analysis_dir}/analysis
+    mkdir -p ${analysis_dir}/failed_samples
+    mkdir -p ${analysis_dir}/results
+    mkdir -p ${analysis_dir}/logs
 
     cd $ww_fastq
 
