@@ -80,20 +80,10 @@ Execute the bash script with the sequencing `run_name` as an argument:
 
 log_file1="/Volumes/NGS_2/wastewater_sequencing/$run_name/logs/viralrecon.log"
 
-bash run_viralrecon.sh $run_name | tee -a $log_file1
+bash run_viralrecon_dev.sh $run_name | tee -a $log_file1
 ```
 
 This script executes the [Viralrecon](https://github.com/nf-core/viralrecon) pipeline with wastewater sequencing data. It checks and creates an input samplesheet required to run the Viralrecon pipeline, runs the pipeline, and copies the resulting files to a dedicated `results` directory. 
-
-You can use `-resume` flag as an optional argument and Nextflow will attempt to resume the pipeline.
-
-With `-resume` flag,
-
-```bash
-log_file1="/Volumes/NGS_2/wastewater_sequencing/$run_name/logs/viralrecon.log"
-
-bash run_viralrecon.sh $run_name -resume | tee -a $log_file1
-```
 
 This script also handles post-pipeline cleanup by removing the `work` directory.
 
@@ -167,7 +157,7 @@ After completion of bioinformatic analysis, the project has the following direct
 
 # Wastewater Lineage Data Aggregator
 
-This script needs to be run after you have generated lineage results by running `run_freyja.sh`. The script described below aggregates lineage data across wastewater sequencing runs. It takes the latest sequencing run results from the `$run_name/results` folder,e.g., `UT-VH00770-230600_freyja_lin_dict_long_df_lingrps_final.csv`, cleans it up (adds collection date, lat-long data), and merges them with previous lineage abundance results to output an aggregated CSV file that can be uploaded into the Wastewater Microreact project.
+This script needs to be run after you have generated lineage results by running `run_freyja.sh`. The script described below aggregates lineage data across wastewater sequencing runs. It takes the latest sequencing run results from the `$run_name/results` folder,e.g., `UT-VH00770-230600_freyja_lin_dict_long_df_lingrps_final.csv`, cleans it up (adds collection date, lat-long data), and merges them with previous lineage abundance results to output an aggregated CSV file that can be uploaded into the Wastewater Microreact project. Uploading to Wastewater Microreact project has been deprecated for a while now.
 
 ## Configuration
 
@@ -189,7 +179,7 @@ Execute the python script with the two arguments:
 ```bash
 python freyja_old_new_res_merge.py <new_run_directory> <old_results_date>
 ```
-The final output csv file located in `/Volumes/NGS_2/wastewater_sequencing/all_freyja_results/<run_date>` after running the python script can be uploaded to Microreact for visualization.
+The final output csv file will be located in `/Volumes/NGS_2/wastewater_sequencing/all_freyja_results/<run_date>`.
 
 Copy the final output located at `/Volumes/NGS_2/wastewater_sequencing/all_freyja_results/<run_date>/<run_date>_WW_feyja_varaints_SC2_lineage_abundance_cln.csv` to `/DDCP/Division Shared Files/DCPIP EDX/UPHL/Wastewater_genomics_rshiny/`. This will ensure the latest results get uploaded onto the UPHL's [SARS-CoV-2 wastewater surveillance dashboard](https://avrpublic.dhhs.utah.gov/uwss/).
 
@@ -197,7 +187,7 @@ For more information about the scripts and their functionality, refer to the inl
 
 # Uploading Fastq files to NCBI SRA database
 
-After completion of the bioinformatics analysis, the output file `UT-VH00770-230600_ncbi_submission_info.csv` can be used to create NCBI templates for biosample and SRA submission. Detailed instructions on submitting data to NCBI are located at (https://docs.google.com/document/d/1rGCWnDpGljdLqMs0FZ90TJLPtHRFpwIo-lalLKINn0w/edit?usp=sharing). This file can only be accessed by anyone within UPHL. 
+After completion of the bioinformatics analysis, the output file `UT-VH00770-230600_ncbi_submission_info.csv` can be used to create NCBI templates for biosample and SRA submission. Detailed instructions on submitting data to NCBI are located at ([https://docs.google.com/document/d/1R1cI0WsNsPcDKeuyU6M04QJkpnCVdO7qZ4SG9DpFj-g/edit?usp=drive_link]). This file can only be accessed by anyone within UPHL. 
 
 # Debugging
 The scripts provide verbose logs throughout its operation. If there's an issue, the logs will often provide clues about what went wrong. Since 09/01/2023, I have been observing singularity/apptainer related issue when running the pipeline using `run_ww_analysis_auto.sh` at the viralrecon step. The current resolution is to resume and re-run the script using `-resume` flag, until we come up with a better solution to resolve this.
