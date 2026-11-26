@@ -33,7 +33,13 @@ def main(run_name):
         print(agg_file)
 
     # Read the tsv file
-    agg_df = pd.read_csv(agg_file, sep='\t', names=['sample_id', 'summarized', 'lineages', 'abundances', 'resid', 'coverage'],skiprows=1)
+    # agg_df = pd.read_csv(agg_file, sep='\t', names=['sample_id', 'summarized', 'lineages', 'abundances', 'resid', 'coverage'],skiprows=1)
+
+    # Read Freyja aggregate TSV using its original column headers
+    agg_df = pd.read_csv(agg_file, sep='\t')
+
+    # Rename the first column containing sample IDs
+    agg_df = agg_df.rename(columns={agg_df.columns[0]: 'sample_id'})
 
     # Filter out rows with empty 'lineages' values
     agg_df = agg_df.dropna(subset=['lineages'])
@@ -67,7 +73,7 @@ def main(run_name):
     # print(long_df['Parent_lineage'].tail(20))  # Print the last few values of the 'Parent_lineage' column
 
     # Exclude some rows from the 'sample_id' column that are not wastewater samples
-    for prefix in ['CPC', 'Positive', 'NTC', 'Negative', 'EmptyLane']:
+    for prefix in ['KingFisher-NTC', 'POS-Covid-1', 'Post-NTC-Covid-1', 'Pre-NTC-Covid-1']:
         long_df = long_df[~long_df['sample_id'].str.startswith(prefix)]    
 
     #Add a Parent_lineage_grp column using custom 'get_parent_lineage' function'

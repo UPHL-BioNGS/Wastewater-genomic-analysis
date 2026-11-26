@@ -12,8 +12,8 @@ initiating Wastewater sequencing run analysis and any downstream analysis.
 2) Generate ncbi submission folder that can be directly used for uploading files to NCBI and create a csv file used for uploading into Data-flo to extract biosample and SRA metadata tables.
 
 Usage:
-sh detect_new_ww_VHrun.sh <Output folder raw_run> | tee -a detect_new_ww_VHrun.log
-Last updated on June 18,2025
+bash detect_new_ww_VHrun.sh <Output folder raw_run> | tee -a detect_new_ww_VHrun.log
+Last updated on Nov 23,2026
 "
 ###########################
 
@@ -70,7 +70,7 @@ if [ ! -d "/Volumes/NGS_2/wastewater_sequencing/$run_name" ] && [ -n "$wastewate
     # grep -i 'Wastewater' $sample_sheet | cut -f 1 -d ',' > $analysis_dir/${run_name}_wastewater_sample_list.csv
 
     # Getting a list of all clinical (covid and flu) samples, used to generate wastewater sample sheet
-    grep -iE  'patient|covidseq|flu|influenza|RSV|measles' $sample_sheet | cut -f 1 -d ',' > $analysis_dir/${run_name}_clinical_sample_list.txt
+    grep -iE  'patient|covidseq|flu|influenza|RSV|measles|QiaSprint' $sample_sheet | cut -f 1 -d ',' > $analysis_dir/${run_name}_clinical_sample_list.txt
 
     # Getting a wastewater sample sheet
     grep -Ff $analysis_dir/${run_name}_clinical_sample_list.txt -v $sample_sheet > $analysis_dir/${run_name}_Samplesheet_ww.csv
@@ -148,10 +148,19 @@ if [ ! -d "/Volumes/NGS_2/wastewater_sequencing/$run_name" ] && [ -n "$wastewate
               mv "${file}" "${new_name}"
         done
 
+      # Remove controls from ww_fastq directory prior to downstream analysis
+      echo "$(date) : Removing positive and negative control fastqs from the ww fastq directory."
+      find "${ww_fastq}/" -type f -name "POS*.fastq.gz" -print0 | xargs -0 -r rm --
+      find "${ww_fastq}/" -type f -name "Post*.fastq.gz" -print0 | xargs -0 -r rm --
+      find "${ww_fastq}/" -type f -name "Pre*.fastq.gz" -print0 | xargs -0 -r rm --
+      find "${ww_fastq}/" -type f -name "KingFisher*.fastq.gz" -print0 | xargs -0 -r rm --    
+
       # Remove controls from NCBI submission directory prior to submission
       echo "$(date) : Removing positive and negative control fastqs from the NCBI submission directory."
-      find "${analysis_dir}/ncbi_submission/" -type f -name "CPC*.fastq.gz" -print0 | xargs -0 -r rm --
-      find "${analysis_dir}/ncbi_submission/" -type f -name "NTC*.fastq.gz" -print0 | xargs -0 -r rm --
+      find "${analysis_dir}/ncbi_submission/" -type f -name "POS*.fastq.gz" -print0 | xargs -0 -r rm --
+      find "${analysis_dir}/ncbi_submission/" -type f -name "Post*.fastq.gz" -print0 | xargs -0 -r rm --
+      find "${analysis_dir}/ncbi_submission/" -type f -name "Pre*.fastq.gz" -print0 | xargs -0 -r rm --
+      find "${analysis_dir}/ncbi_submission/" -type f -name "KingFisher*.fastq.gz" -print0 | xargs -0 -r rm --
 
       echo "$(date) : Fastq files ready for NCBI submission. Fastq filenames have been cleaned"
 

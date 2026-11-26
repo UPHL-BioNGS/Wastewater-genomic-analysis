@@ -24,7 +24,7 @@ script_dir='/Volumes/NGS/Bioinformatics/ww_analysis_scripts/Wastewater-genomic-a
 
 echo "$(date): Set paths to run directory and freyja post-processing script."
 analysis_dir=/Volumes/NGS_2/wastewater_sequencing
-freyja_cln_tsv=/Volumes/NGS/Bioinformatics/pooja/ww_analysis_scripts/Wastewater-genomic-analysis/utils/freyja_custom_lin_processing.py
+freyja_cln_tsv=/Volumes/NGS/Bioinformatics/ww_analysis_scripts/Wastewater-genomic-analysis/utils/freyja_custom_lin_processing.py
 
 
 echo "$(date): Create required folders for Freyja analysis if they do not exist."
